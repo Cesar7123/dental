@@ -46,7 +46,10 @@ test.describe('contenido y SEO', () => {
       postalCode: '23085',
     });
     expect(schema).not.toHaveProperty('openingHours');
-    expect(schema).not.toHaveProperty('geo');
+    expect(schema.geo).toMatchObject({
+      latitude: 24.10049872839492,
+      longitude: -110.33060648807609,
+    });
   });
 
   test('canonical omitido mientras el dominio no esté confirmado', async ({ page }) => {
@@ -120,6 +123,30 @@ test.describe('CTA y enlaces de contacto', () => {
     await expect(
       page.locator('a[href^="https://www.google.com/maps/search/"]').first(),
     ).toHaveAttribute('rel', /noopener/);
+  });
+
+  test('mapa incrustado y Cómo llegar apuntan a la misma ubicación', async ({ page }) => {
+    await gotoLanding(page);
+    const iframe = page.locator('#contacto iframe');
+    await expect(iframe).toHaveAttribute('src', /google\.com\/maps\/embed\?pb=/);
+    await expect(iframe).toHaveAttribute('title', /ProperImplan Dental/);
+    await expect(iframe).toHaveAttribute('loading', 'lazy');
+    await expect(page.locator('.contact__link')).toHaveAttribute(
+      'href',
+      'https://www.google.com/maps/search/?api=1&query=24.10049872839492,-110.33060648807609',
+    );
+  });
+
+  test('icono de WhatsApp y Facebook en contacto con nombre accesible', async ({ page }) => {
+    await gotoLanding(page);
+    await expect(page.locator('#contacto a[aria-label="Escribir por WhatsApp"]')).toHaveAttribute(
+      'href',
+      /^https:\/\/wa\.me\/526122293799\?text=/,
+    );
+    await expect(page.locator('#contacto a.icon-btn[target="_blank"]')).toHaveAttribute(
+      'href',
+      'https://www.facebook.com/properimplan/',
+    );
   });
 
   test('servicios abren WhatsApp con mensaje específico', async ({ page }) => {

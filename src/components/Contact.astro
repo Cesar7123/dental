@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { siWhatsapp, siFacebook } from 'simple-icons';
 import clinicImage from '../assets/clinic.webp';
 import { FINAL_CTA } from '../data/content';
 import { PRIMARY_CTA_HREF, SITE_CONFIG, isConfirmed } from '../data/site';
@@ -19,23 +20,36 @@ const showHours = isConfirmed(SITE_CONFIG.hours);
       {FINAL_CTA.lead}
     </p>
 
-    <div class="contact__actions" data-reveal style="--d:240ms">
-      <a class="btn btn--light" href={PRIMARY_CTA_HREF}>
-        {FINAL_CTA.primary}
-      </a>
-      <a
-        class="btn btn--outline-light"
-        href={SITE_CONFIG.facebookUrl}
-        target="_blank"
-        rel="noopener"
-      >
-        {FINAL_CTA.facebook}
-        <span class="visually-hidden">(se abre en otra pestaña)</span>
-      </a>
-      <a class="btn btn--outline-light" href={SITE_CONFIG.mapsUrl} target="_blank" rel="noopener">
-        {FINAL_CTA.directions}
-        <span class="visually-hidden">(se abre en otra pestaña)</span>
-      </a>
+    <div class="contact__social" data-reveal style="--d:240ms">
+      <span class="contact__label">{FINAL_CTA.contactLabel}</span>
+      <div class="contact__icons">
+        <a class="icon-btn" href={PRIMARY_CTA_HREF} aria-label={FINAL_CTA.whatsappLabel}>
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+            class="icon-btn__glyph icon-btn__glyph--wa"
+          >
+            <path d={siWhatsapp.path} />
+          </svg>
+        </a>
+        <a
+          class="icon-btn"
+          href={SITE_CONFIG.facebookUrl}
+          target="_blank"
+          rel="noopener"
+          aria-label={`${FINAL_CTA.facebookLabel} ${FINAL_CTA.newTabHint}`}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+            class="icon-btn__glyph icon-btn__glyph--fb"
+          >
+            <path d={siFacebook.path} />
+          </svg>
+        </a>
+      </div>
     </div>
 
     <dl class="contact__list" data-reveal style="--d:320ms">
@@ -66,7 +80,7 @@ const showHours = isConfirmed(SITE_CONFIG.hours);
         <dd>
           <a href={SITE_CONFIG.facebookUrl} target="_blank" rel="noopener">
             Página oficial
-            <span class="visually-hidden">(se abre en otra pestaña)</span>
+            <span class="visually-hidden">{FINAL_CTA.newTabHint}</span>
           </a>
         </dd>
       </div>
@@ -77,6 +91,31 @@ const showHours = isConfirmed(SITE_CONFIG.hours);
         </div>
       )}
     </dl>
+
+    <div class="contact__directions" data-reveal style="--d:380ms">
+      <p class="contact__label">{FINAL_CTA.directionsLabel}</p>
+      <a class="contact__link" href={SITE_CONFIG.mapsUrl} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="contact__pin">
+          <path d="M12 21.5s-6.75-5.9-6.75-11.25a6.75 6.75 0 0 1 13.5 0C18.75 15.6 12 21.5 12 21.5z" />
+          <circle cx="12" cy="10.25" r="2.5" />
+        </svg>
+        {FINAL_CTA.directions}
+        <span class="visually-hidden">{FINAL_CTA.newTabHint}</span>
+      </a>
+
+      <div class="contact__map">
+        <iframe
+          src={SITE_CONFIG.mapEmbedUrl}
+          title={FINAL_CTA.mapTitle}
+          width="100%"
+          height="100%"
+          style="border: 0;"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+    </div>
   </div>
 
   <figure class="contact__media" data-contact-media>
@@ -124,18 +163,64 @@ const showHours = isConfirmed(SITE_CONFIG.hours);
     max-width: 50ch;
   }
 
-  .contact__actions {
+  .contact__label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--on-blue-text);
+  }
+
+  .contact__social {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    align-items: center;
+    gap: 14px 18px;
     margin-top: 8px;
+  }
+
+  .contact__icons {
+    display: flex;
+    gap: 12px;
+  }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    box-shadow: 0 14px 30px -18px rgba(11, 16, 22, 0.6);
+    transition:
+      transform 0.25s var(--ease-quint),
+      background-color 0.25s var(--ease-quint);
+  }
+
+  .icon-btn:hover {
+    transform: translateY(-2px);
+    background: var(--paper);
+  }
+
+  .icon-btn__glyph {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+
+  .icon-btn__glyph--wa {
+    color: #128c7e;
+  }
+
+  .icon-btn__glyph--fb {
+    color: #0866ff;
   }
 
   .contact__list {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    margin-top: clamp(28px, 4vw, 44px);
+    margin-top: clamp(20px, 3vw, 32px);
     border-top: 1px solid var(--hair-blue);
   }
 
@@ -171,6 +256,58 @@ const showHours = isConfirmed(SITE_CONFIG.hours);
     text-decoration-thickness: 2px;
   }
 
+  .contact__directions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: clamp(12px, 2vw, 20px);
+  }
+
+  .contact__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    min-height: 44px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--white);
+    text-underline-offset: 0.25em;
+  }
+
+  .contact__link:hover {
+    text-decoration: underline;
+  }
+
+  .contact__pin {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    flex: none;
+  }
+
+  .contact__pin circle {
+    fill: currentColor;
+    stroke: none;
+  }
+
+  .contact__map {
+    height: 300px;
+    overflow: hidden;
+    border-radius: var(--r-card);
+    border: 1px solid var(--hair-blue);
+    background: var(--sky-b);
+  }
+
+  .contact__map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
   .contact__media {
     position: relative;
     margin: 0;
@@ -196,7 +333,6 @@ const showHours = isConfirmed(SITE_CONFIG.hours);
 
     .contact__copy {
       padding-right: clamp(40px, 5vw, 80px);
-      justify-self: end;
     }
 
     .contact__list {
@@ -206,6 +342,10 @@ const showHours = isConfirmed(SITE_CONFIG.hours);
 
     .contact__item--wide {
       grid-column: 1 / -1;
+    }
+
+    .contact__map {
+      height: 340px;
     }
 
     .contact__media {

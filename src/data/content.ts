@@ -215,9 +215,13 @@ export const FINAL_CTA = {
   eyebrow: 'Agenda tu valoración',
   title: 'Da el primer paso para recuperar tu sonrisa.',
   lead: 'Mándanos un mensaje y te orientamos sobre el siguiente paso. Si tienes dolor, inflamación o una pieza fracturada, menciónalo en tu mensaje.',
-  primary: 'Agendar por WhatsApp',
-  facebook: 'Mensaje por Facebook',
-  directions: 'Cómo llegar',
+  contactLabel: 'Contáctanos:',
+  whatsappLabel: 'Escribir por WhatsApp',
+  facebookLabel: 'Ir a nuestra página de Facebook',
+  directionsLabel: 'Cómo llegar:',
+  directions: 'Abrir Google Maps',
+  mapTitle: 'Mapa de ubicación de ProperImplan Dental en Villas del Encanto 234, La Paz, B.C.S.',
+  newTabHint: '(se abre en otra pestaña)',
 } as const;
 
 export const FOOTER = {

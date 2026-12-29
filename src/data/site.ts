@@ -15,6 +15,9 @@ export interface SiteConfig {
   email: string;
   address: string;
   mapsUrl: string;
+  mapEmbedUrl: string;
+  latitude: number;
+  longitude: number;
   hours: string;
   professionalLicense: string;
   canonicalUrl: string;
@@ -38,8 +41,11 @@ export const SITE_CONFIG = {
   phoneHref: 'tel:+525534201026',
   email: 'properimplan@yahoo.com.mx',
   address: 'Villas del Encanto 234, La Paz, B.C.S., México, C.P. 23085',
-  mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Villas%20del%20Encanto%20234%2C%20La%20Paz%2C%20B.C.S.%2C%20M%C3%A9xico%2C%2023085',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=24.10049872839492,-110.33060648807609',
+  mapEmbedUrl:
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1688.514687637504!2d-110.33060648807609!3d24.10049872839492!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86afd2cc989c96b7%3A0x8a1c9c1dd8b16210!2sProperimpian%20Dental!5e0!3m2!1ses!2smx!4v1798557267142!5m2!1ses!2smx',
+  latitude: 24.10049872839492,
+  longitude: -110.33060648807609,
   hours: 'TODO_CONFIRMAR_HORARIO',
   professionalLicense: 'TODO_CONFIRMAR_CEDULA',
   canonicalUrl: 'https://properimplan.com/',

@@ -36,9 +36,14 @@ const schema = {
     '@type': 'City',
     name: 'La Paz, Baja California Sur',
   },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: SITE_CONFIG.latitude,
+    longitude: SITE_CONFIG.longitude,
+  },
   hasMap: SITE_CONFIG.mapsUrl,
   sameAs: [SITE_CONFIG.facebookUrl],
-  // Horario y coordenadas (geo) se añaden solo cuando el cliente los confirme.
+  // Horario se añade solo cuando el cliente lo confirme.
 };
 ---
 
