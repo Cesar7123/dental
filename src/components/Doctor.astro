@@ -38,7 +38,11 @@ import { whatsappLink } from '../data/site';
         Si se confirman, añadirlos aquí como lista corta con la misma tipografía de .doctor__text.
       */}
 
-      <a class="btn btn--primary doctor__cta" href={whatsappLink(DOCTOR.ctaMessage)}>
+      <a
+        class="btn btn--primary doctor__cta"
+        target="_blank"
+        href={whatsappLink(DOCTOR.ctaMessage)}
+      >
         {DOCTOR.cta}
       </a>
     </div>

@@ -57,7 +57,9 @@ const showHours = isConfirmed(SITE_CONFIG.hours);
       <div class="contact__item">
         <dt>WhatsApp</dt>
         <dd>
-          <a href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`}>{SITE_CONFIG.whatsappDisplay}</a>
+          <a target="_blank" href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`}>
+            {SITE_CONFIG.whatsappDisplay}
+          </a>
         </dd>
       </div>
       <div class="contact__item">

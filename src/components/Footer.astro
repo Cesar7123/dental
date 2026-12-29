@@ -38,7 +38,7 @@ const year = new Date().getFullYear();
       <address class="footer__address">{SITE_CONFIG.address}</address>
       <ul class="footer__links">
         <li>
-          <a href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`}>
+          <a href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`} target="_blank">
             WhatsApp {SITE_CONFIG.whatsappDisplay}
           </a>
         </li>
@@ -46,7 +46,9 @@ const year = new Date().getFullYear();
           <a href={SITE_CONFIG.phoneHref}>Tel. {SITE_CONFIG.phoneDisplay}</a>
         </li>
         <li>
-          <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
+          <a target="_blank" href={`mailto:${SITE_CONFIG.email}`}>
+            {SITE_CONFIG.email}
+          </a>
         </li>
         <li>
           <a href={SITE_CONFIG.facebookUrl} target="_blank" rel="noopener">
