@@ -276,6 +276,21 @@ function initRail(): void {
     }).observe(rail);
   }
 
+  const wrap = document.querySelector<HTMLElement>('[data-rail-wrap]');
+  let edgeFrame = 0;
+  const syncEdges = (): void => {
+    edgeFrame = 0;
+    if (!wrap) return;
+    wrap.toggleAttribute('data-can-start', rail.scrollLeft > 4);
+    wrap.toggleAttribute('data-can-end', rail.scrollLeft < maxScroll() - 4);
+  };
+  const scheduleEdges = (): void => {
+    if (!edgeFrame) edgeFrame = requestAnimationFrame(syncEdges);
+  };
+  rail.addEventListener('scroll', scheduleEdges, { passive: true });
+  window.addEventListener('resize', scheduleEdges);
+  syncEdges();
+
   const step = (direction: 1 | -1): void => {
     setUserPaused(true);
     rail.scrollBy({ left: direction * rail.clientWidth * 0.8, behavior: 'smooth' });

@@ -5,7 +5,6 @@ import { SERVICES, SERVICES_HEADER, serviceLink } from '../data/content';
 <section class="panel on-blue section services" id="servicios" aria-labelledby="services-title">
   <div class="wrap services__header">
     <div class="services__intro" data-reveal>
-      <p class="eyebrow eyebrow--light">{SERVICES_HEADER.eyebrow}</p>
       <h2 id="services-title" class="display services__title">
         {SERVICES_HEADER.title}
       </h2>
@@ -27,31 +26,32 @@ import { SERVICES, SERVICES_HEADER, serviceLink } from '../data/content';
           <path d="M9 6l6 6-6 6" />
         </svg>
       </button>
-      <button class="rail-pause" type="button" data-rail-pause aria-pressed="false">
-        <span data-rail-pause-label>Pausar</span>
-      </button>
     </div>
   </div>
 
-  <div class="rail" role="region" aria-labelledby="services-title" tabindex="0" data-rail>
-    <ul class="rail__track" data-rail-track>
-      {SERVICES.map((service) => (
-        <li class="rail-card" data-reveal>
-          <article class="rail-card__body">
-            <h3 class="rail-card__title">{service.title}</h3>
-            <ul class="rail-card__points">
-              {service.points.map((point) => (
-                <li>{point}</li>
-              ))}
-            </ul>
-            <a class="btn btn--light btn--sm rail-card__cta" href={serviceLink(service)}>
-              Preguntar por este tratamiento
-              <span class="visually-hidden"> sobre {service.title.toLowerCase()}</span>
-            </a>
-          </article>
-        </li>
-      ))}
-    </ul>
+  <div class="rail-wrap" data-rail-wrap>
+    <div class="rail" role="region" aria-labelledby="services-title" tabindex="0" data-rail>
+      <ul class="rail__track" data-rail-track>
+        {SERVICES.map((service) => (
+          <li class="rail-card" data-reveal>
+            <article class="rail-card__body">
+              <h3 class="rail-card__title">{service.title}</h3>
+              <ul class="rail-card__points">
+                {service.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+              <a class="btn btn--light btn--sm rail-card__cta" href={serviceLink(service)}>
+                Preguntar por este tratamiento
+                <span class="visually-hidden"> sobre {service.title.toLowerCase()}</span>
+              </a>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <span class="rail-fade rail-fade--start" aria-hidden="true"></span>
+    <span class="rail-fade rail-fade--end" aria-hidden="true"></span>
   </div>
 </section>
 
@@ -146,6 +146,40 @@ import { SERVICES, SERVICES_HEADER, serviceLink } from '../data/content';
     scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
     padding-bottom: clamp(56px, 7vw, 88px);
     -webkit-overflow-scrolling: touch;
+  }
+
+  .rail-wrap {
+    position: relative;
+  }
+
+  /* Blur sobre las tarjetas que quedan cortadas en los bordes; aparece gradualmente con una máscara. */
+  .rail-fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(56px, 9vw, 150px);
+    pointer-events: none;
+    opacity: 0;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: opacity 0.45s var(--ease-quint);
+  }
+
+  .rail-fade--end {
+    right: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 70%);
+    mask-image: linear-gradient(to right, transparent, #000 70%);
+  }
+
+  .rail-fade--start {
+    left: 0;
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 70%);
+    mask-image: linear-gradient(to left, transparent, #000 70%);
+  }
+
+  .rail-wrap[data-can-end] .rail-fade--end,
+  .rail-wrap[data-can-start] .rail-fade--start {
+    opacity: 1;
   }
 
   .rail:focus-visible {

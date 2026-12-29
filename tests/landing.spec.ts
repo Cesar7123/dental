@@ -197,17 +197,21 @@ test.describe('menú, acordeón y rail', () => {
     await expect(items.nth(0)).not.toHaveAttribute('open', '');
   });
 
-  test('rail de servicios tiene control de pausa accesible', async ({ page }) => {
+  test('rail de servicios: región accesible con controles anterior y siguiente', async ({
+    page,
+  }) => {
     await gotoLanding(page);
-    const pause = page.locator('[data-rail-pause]');
-    await pause.scrollIntoViewIfNeeded();
-    if (await pause.isVisible()) {
-      await expect(pause).toHaveAttribute('aria-pressed', 'false');
-      await pause.click();
-      await expect(pause).toHaveAttribute('aria-pressed', 'true');
-      await expect(pause).toContainText('Reanudar');
-    }
-    await expect(page.locator('[data-rail]')).toHaveAttribute('role', 'region');
+    const rail = page.locator('[data-rail]');
+    await rail.scrollIntoViewIfNeeded();
+    await expect(rail).toHaveAttribute('role', 'region');
+    await expect(page.locator('[data-rail-prev]')).toHaveAttribute(
+      'aria-label',
+      'Ver tratamiento anterior',
+    );
+    await expect(page.locator('[data-rail-next]')).toHaveAttribute(
+      'aria-label',
+      'Ver tratamiento siguiente',
+    );
   });
 });
 
