@@ -63,14 +63,19 @@ tests/
 
 ## Assets pendientes (placeholders actuales)
 
-Todos los placeholders son gráficos abstractos generados en `scripts/generate-placeholders.mjs`. No son fotos del cliente ni de stock.
+Fotos provisionales de Unsplash (licencia Unsplash, uso gratuito; no son la clínica ni el doctor):
 
-| Archivo                       | Estado                | Reemplazo esperado                                                                                   |
-| ----------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------- |
-| `src/assets/hero-poster.webp` | Placeholder abstracto | Foto luminosa real de la clínica o sonrisa natural, sin texto incrustado. Mantener 2400×1500 mínimo. |
-| `src/assets/doctor.webp`      | Monograma “HB”        | Retrato real del Dr. Ballado. Ajustar el `alt` si cambia.                                            |
-| `src/assets/clinic.webp`      | Placeholder gráfico   | Interior o equipo reales de la clínica. Actualizar el `alt` (dice “imagen provisional”).             |
-| `public/og-image.jpg`         | Placeholder 1200×630  | Imagen real de marca para compartir.                                                                 |
+- `hero-poster.webp`: [Benyamin Bohlouli](https://unsplash.com/photos/e7MJLM5VGjY), consultorio dental moderno de otra clínica, solo como referencia visual.
+- `clinic.webp`: [Kari Bjorn Photography](https://unsplash.com/photos/Fdku_oMrDvk), sala dental blanca sin personas.
+
+El retrato del doctor y la imagen OG siguen siendo placeholders generados en `scripts/generate-placeholders.mjs`. No se usa ninguna persona de stock como si fuera el Dr. Ballado ni pacientes.
+
+| Archivo                       | Estado                                                  | Reemplazo esperado                                                                                                      |
+| ----------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `src/assets/hero-poster.webp` | Foto de Unsplash provisional (consultorio sin personas) | Foto real de la clínica o sonrisa natural, sin texto incrustado. Mantener 2400×1600 o mayor.                            |
+| `src/assets/doctor.webp`      | Monograma “HB”                                          | Retrato real del Dr. Ballado. Ajustar el `alt` si cambia.                                                               |
+| `src/assets/clinic.webp`      | Foto de Unsplash provisional (consultorio sin personas) | Interior o equipo reales de la clínica. Actualizar el `alt` (dice que es imagen de stock de referencia, no la clínica). |
+| `public/og-image.jpg`         | Placeholder 1200×630                                    | Imagen real de marca para compartir.                                                                                    |
 
 No hay video. El hero funciona solo con imagen, con dos capas de la misma fuente. Si el cliente entrega video real o licenciado: añadirlo como capa inferior con `poster`, `muted`, `playsinline`, `loop` y pausa con `prefers-reduced-motion`.
 

@@ -66,7 +66,7 @@ Gestionar con `astro dev stop`, `astro dev status` y `astro dev logs`.
 
 ## Assets
 
-Los placeholders se generan con `pnpm assets:placeholders` desde `scripts/generate-placeholders.mjs`. Reemplazarlos por material real del cliente cuando lo entregue y actualizar el `alt` correspondiente. No usar assets de Serena, Kolpu ni Behance.
+El retrato del doctor y la OG se generan con `pnpm assets:placeholders` (`scripts/generate-placeholders.mjs`). Hero y clínica son fotos provisionales de Unsplash documentadas en README; no regenerarlas desde el script. Reemplazarlos por material real del cliente cuando lo entregue y actualizar el `alt` correspondiente. No usar assets de Serena, Kolpu ni Behance.
 
 ## Documentación
 
