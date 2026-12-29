@@ -24,8 +24,6 @@ export interface SiteConfig {
    * Cambiar a true solo cuando el cliente confirme que ahí se publicará.
    */
   domainConfirmed: boolean;
-  /** Texto de degradación cuando un dato sigue en TODO (p. ej. horario). */
-  askByMessageLabel: string;
 }
 
 export const SITE_CONFIG = {
@@ -46,7 +44,6 @@ export const SITE_CONFIG = {
   professionalLicense: 'TODO_CONFIRMAR_CEDULA',
   canonicalUrl: 'https://properimplan.com/',
   domainConfirmed: false,
-  askByMessageLabel: 'Pregunta por mensaje',
 } satisfies SiteConfig;
 
 /** Devuelve true cuando el dato ya fue validado por el cliente (no es un TODO). */
