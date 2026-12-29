@@ -155,156 +155,218 @@ function initWordFill(): void {
 
 function initRail(): void {
   const rail = document.querySelector<HTMLElement>('[data-rail]');
-  if (!rail) return;
+  const track = document.querySelector<HTMLElement>('[data-rail-track]');
+  if (!rail || !track) return;
 
-  const pause = document.querySelector<HTMLButtonElement>('[data-rail-pause]');
-  const pauseLabel = document.querySelector<HTMLElement>('[data-rail-pause-label]');
   const prev = document.querySelector<HTMLButtonElement>('[data-rail-prev]');
   const next = document.querySelector<HTMLButtonElement>('[data-rail-next]');
+  const wrap = document.querySelector<HTMLElement>('[data-rail-wrap]');
+  const cards = Array.from(track.children) as HTMLElement[];
 
-  const SPEED = 26;
-  const END_HOLD_MS = 1600;
-  const RESUME_MS = 1800;
+  const STIFFNESS = 260;
+  const DAMPING = 18;
+  const SWIPE_DISTANCE = 40;
+  const SWIPE_VELOCITY = 500;
+  const EDGE_RESISTANCE = 0.35;
 
-  let userPaused = false;
-  let hovered = false;
-  let focused = false;
-  let interacting = false;
-  let inView = true;
+  let index = 0;
+  let position = 0;
   let velocity = 0;
-  let endHoldUntil = 0;
-  let resumeTimer = 0;
+  let target = 0;
   let frame = 0;
   let last = 0;
+  let renderQueued = false;
+  let viewportWidth = 0;
 
-  const setUserPaused = (paused: boolean): void => {
-    userPaused = paused;
-    if (pause) pause.setAttribute('aria-pressed', String(paused));
-    if (pauseLabel) pauseLabel.textContent = paused ? 'Reanudar' : 'Pausar';
-    kick();
+  let dragging = false;
+  let moved = false;
+  let axis: 'x' | 'y' | null = null;
+  let startX = 0;
+  let startY = 0;
+  let startPosition = 0;
+  let lastX = 0;
+  let lastTime = 0;
+  let dragVelocity = 0;
+  let suppressClick = false;
+
+  const perView = (): number => (window.matchMedia('(min-width: 768px)').matches ? 3 : 1);
+  const maxIndex = (): number => Math.max(0, cards.length - perView());
+  const stepSize = (): number => {
+    const first = cards[0];
+    const second = cards[1];
+    return first && second ? second.offsetLeft - first.offsetLeft : 0;
+  };
+  const positionFor = (i: number): number => -i * stepSize();
+
+  const render = (): void => {
+    track.style.transform = `translate3d(${position}px, 0, 0)`;
   };
 
-  const canAutoplay = (): boolean =>
-    !reduceMotion.matches && !userPaused && !hovered && !focused && !interacting && inView;
+  const queueRender = (): void => {
+    if (renderQueued) return;
+    renderQueued = true;
+    requestAnimationFrame(() => {
+      renderQueued = false;
+      render();
+    });
+  };
 
-  const maxScroll = (): number => rail.scrollWidth - rail.clientWidth;
+  const syncControls = (): void => {
+    wrap?.toggleAttribute('data-can-start', index > 0);
+    wrap?.toggleAttribute('data-can-end', index < maxIndex());
+    if (prev) prev.disabled = index <= 0;
+    if (next) next.disabled = index >= maxIndex();
+  };
 
-  const tick = (now: number): void => {
+  const stop = (): void => {
+    if (frame) cancelAnimationFrame(frame);
     frame = 0;
-    const dt = Math.min(64, now - last);
+  };
+
+  const settle = (now: number): void => {
+    const dt = Math.min(1 / 30, Math.max(0, (now - last) / 1000));
     last = now;
+    const substeps = 4;
+    const h = dt / substeps;
+    for (let i = 0; i < substeps; i += 1) {
+      velocity += (-STIFFNESS * (position - target) - DAMPING * velocity) * h;
+      position += velocity * h;
+    }
+    render();
+    if (Math.abs(position - target) < 0.1 && Math.abs(velocity) < 0.1) {
+      position = target;
+      velocity = 0;
+      render();
+      frame = 0;
+      return;
+    }
+    frame = requestAnimationFrame(settle);
+  };
 
-    let target = canAutoplay() ? SPEED : 0;
-    if (target > 0 && rail.scrollLeft >= maxScroll() - 1) {
-      if (endHoldUntil === 0) endHoldUntil = now + END_HOLD_MS;
-      if (now < endHoldUntil) {
-        target = 0;
-      } else {
-        rail.scrollLeft = 0;
-        endHoldUntil = 0;
+  const springTo = (nextIndex: number, initialVelocity = 0): void => {
+    index = Math.min(maxIndex(), Math.max(0, nextIndex));
+    target = positionFor(index);
+    syncControls();
+    if (reduceMotion.matches) {
+      stop();
+      position = target;
+      velocity = 0;
+      render();
+      return;
+    }
+    velocity = initialVelocity;
+    if (!frame) {
+      last = performance.now();
+      frame = requestAnimationFrame(settle);
+    }
+  };
+
+  rail.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    stop();
+    dragging = true;
+    moved = false;
+    axis = null;
+    suppressClick = false;
+    startX = event.clientX;
+    startY = event.clientY;
+    lastX = event.clientX;
+    startPosition = position;
+    lastTime = event.timeStamp;
+    dragVelocity = 0;
+  });
+
+  rail.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    if (!axis) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (axis === 'y') {
+        dragging = false;
+        return;
       }
-    } else if (target > 0) {
-      endHoldUntil = 0;
+      rail.setPointerCapture(event.pointerId);
+      rail.classList.add('is-dragging');
     }
-
-    // Easing exponencial: al pausar desacelera y al reanudar vuelve a velocidad de crucero.
-    velocity += (target - velocity) * (1 - Math.exp(-dt / 260));
-    if (Math.abs(velocity) > 0.005) {
-      rail.scrollLeft = Math.min(maxScroll(), rail.scrollLeft + velocity * (dt / 1000));
-    }
-
-    if (canAutoplay() || Math.abs(velocity) > 0.005) {
-      frame = requestAnimationFrame(tick);
-    }
-  };
-
-  const kick = (): void => {
-    if (frame) return;
-    if (!canAutoplay() && Math.abs(velocity) <= 0.005) return;
-    last = performance.now();
-    frame = requestAnimationFrame(tick);
-  };
-
-  const holdForInteraction = (): void => {
-    interacting = true;
-    window.clearTimeout(resumeTimer);
-  };
-
-  const releaseAfterInteraction = (): void => {
-    window.clearTimeout(resumeTimer);
-    resumeTimer = window.setTimeout(() => {
-      interacting = false;
-      kick();
-    }, RESUME_MS);
-  };
-
-  rail.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') {
-      hovered = true;
-    }
+    moved = true;
+    const min = positionFor(maxIndex());
+    let raw = startPosition + dx;
+    if (raw > 0) raw *= EDGE_RESISTANCE;
+    else if (raw < min) raw = min + (raw - min) * EDGE_RESISTANCE;
+    position = raw;
+    const elapsed = Math.max(1, event.timeStamp - lastTime);
+    dragVelocity = ((event.clientX - lastX) / elapsed) * 1000;
+    lastX = event.clientX;
+    lastTime = event.timeStamp;
+    queueRender();
   });
-  rail.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'mouse') {
-      hovered = false;
-      kick();
+
+  const release = (event: PointerEvent, cancelled: boolean): void => {
+    if (!dragging) return;
+    dragging = false;
+    rail.classList.remove('is-dragging');
+    if (!moved || axis !== 'x') {
+      springTo(index);
+      return;
     }
-  });
-  rail.addEventListener('pointerdown', holdForInteraction);
-  rail.addEventListener('pointerup', releaseAfterInteraction);
-  rail.addEventListener('pointercancel', releaseAfterInteraction);
+    suppressClick = true;
+    if (cancelled) {
+      springTo(index);
+      return;
+    }
+    const dx = event.clientX - startX;
+    let nextIndex = index;
+    if (dx < -SWIPE_DISTANCE || dragVelocity < -SWIPE_VELOCITY) nextIndex = index + 1;
+    else if (dx > SWIPE_DISTANCE || dragVelocity > SWIPE_VELOCITY) nextIndex = index - 1;
+    springTo(nextIndex, dragVelocity);
+  };
+
+  rail.addEventListener('pointerup', (event) => release(event, false));
+  rail.addEventListener('pointercancel', (event) => release(event, true));
   rail.addEventListener(
-    'wheel',
-    () => {
-      holdForInteraction();
-      releaseAfterInteraction();
+    'click',
+    (event) => {
+      if (!suppressClick) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
     },
-    { passive: true },
+    true,
   );
 
-  rail.addEventListener('focusin', () => {
-    focused = true;
+  rail.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      springTo(index - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      springTo(index + 1);
+    }
   });
-  rail.addEventListener('focusout', (event: FocusEvent) => {
-    focused = rail.contains(event.relatedTarget as Node | null);
-    if (!focused) kick();
+
+  prev?.addEventListener('click', () => springTo(index - 1));
+  next?.addEventListener('click', () => springTo(index + 1));
+
+  const onLayout = (): void => {
+    stop();
+    index = Math.min(maxIndex(), index);
+    target = positionFor(index);
+    position = target;
+    velocity = 0;
+    render();
+    syncControls();
+  };
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === viewportWidth) return;
+    viewportWidth = window.innerWidth;
+    onLayout();
   });
 
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      inView = entry?.isIntersecting ?? true;
-      kick();
-    }).observe(rail);
-  }
-
-  const wrap = document.querySelector<HTMLElement>('[data-rail-wrap]');
-  let edgeFrame = 0;
-  const syncEdges = (): void => {
-    edgeFrame = 0;
-    if (!wrap) return;
-    wrap.toggleAttribute('data-can-start', rail.scrollLeft > 4);
-    wrap.toggleAttribute('data-can-end', rail.scrollLeft < maxScroll() - 4);
-  };
-  const scheduleEdges = (): void => {
-    if (!edgeFrame) edgeFrame = requestAnimationFrame(syncEdges);
-  };
-  rail.addEventListener('scroll', scheduleEdges, { passive: true });
-  window.addEventListener('resize', scheduleEdges);
-  syncEdges();
-
-  const step = (direction: 1 | -1): void => {
-    setUserPaused(true);
-    rail.scrollBy({ left: direction * rail.clientWidth * 0.8, behavior: 'smooth' });
-  };
-  prev?.addEventListener('click', () => step(-1));
-  next?.addEventListener('click', () => step(1));
-
-  if (reduceMotion.matches) {
-    pause?.setAttribute('hidden', '');
-    return;
-  }
-
-  pause?.addEventListener('click', () => setUserPaused(!userPaused));
-  kick();
+  viewportWidth = window.innerWidth;
+  onLayout();
 }
 
 function initHero(): void {

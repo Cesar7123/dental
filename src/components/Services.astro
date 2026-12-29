@@ -92,24 +92,20 @@ import { SERVICES, SERVICES_HEADER, serviceLink } from '../data/content';
     gap: 10px;
   }
 
-  .rail-btn,
-  .rail-pause {
+  .rail-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 44px;
     min-width: 44px;
     min-height: 44px;
+    padding: 0;
     border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: var(--r-pill);
     background: rgba(255, 255, 255, 0.06);
     color: var(--white);
     cursor: pointer;
     transition: background-color 0.25s var(--ease-quint);
-  }
-
-  .rail-btn {
-    width: 44px;
-    padding: 0;
   }
 
   .rail-btn svg {
@@ -122,34 +118,53 @@ import { SERVICES, SERVICES_HEADER, serviceLink } from '../data/content';
     stroke-linejoin: round;
   }
 
-  .rail-pause {
-    padding: 0 18px;
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-
-  .rail-btn:hover,
-  .rail-pause:hover {
+  .rail-btn:hover {
     background: rgba(255, 255, 255, 0.18);
-  }
-
-  .rail-pause[aria-pressed='true'] {
-    background: var(--white);
-    color: var(--blue-deep);
-  }
-
-  .rail {
-    position: relative;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
-    padding-bottom: clamp(56px, 7vw, 88px);
-    -webkit-overflow-scrolling: touch;
   }
 
   .rail-wrap {
     position: relative;
+  }
+
+  /* El rail recorta; el track se mueve con un resorte controlado por JS. */
+  .rail {
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+    padding-bottom: clamp(56px, 7vw, 88px);
+    --gap: 18px;
+  }
+
+  .rail.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .rail:focus-visible {
+    border-radius: var(--r-card);
+  }
+
+  .rail__track {
+    display: flex;
+    gap: var(--gap);
+    width: 100%;
+    padding: 6px var(--pad-x) 14px;
+    margin: 0;
+    will-change: transform;
+  }
+
+  /* Móvil: una tarjeta, con un asomo de la siguiente para indicar que se puede deslizar. */
+  .rail-card {
+    flex: 0 0 min(360px, 82vw);
+    min-width: 0;
+  }
+
+  /* Tablet y escritorio: tres tarjetas visibles. */
+  @media (min-width: 768px) {
+    .rail-card {
+      flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+    }
   }
 
   /* Blur sobre las tarjetas que quedan cortadas en los bordes; aparece gradualmente con una máscara. */
@@ -157,7 +172,7 @@ import { SERVICES, SERVICES_HEADER, serviceLink } from '../data/content';
     position: absolute;
     top: 0;
     bottom: 0;
-    width: clamp(56px, 9vw, 150px);
+    width: var(--pad-x);
     pointer-events: none;
     opacity: 0;
     -webkit-backdrop-filter: blur(10px);
@@ -167,36 +182,19 @@ import { SERVICES, SERVICES_HEADER, serviceLink } from '../data/content';
 
   .rail-fade--end {
     right: 0;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 70%);
-    mask-image: linear-gradient(to right, transparent, #000 70%);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000);
+    mask-image: linear-gradient(to right, transparent, #000);
   }
 
   .rail-fade--start {
     left: 0;
-    -webkit-mask-image: linear-gradient(to left, transparent, #000 70%);
-    mask-image: linear-gradient(to left, transparent, #000 70%);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000);
+    mask-image: linear-gradient(to left, transparent, #000);
   }
 
   .rail-wrap[data-can-end] .rail-fade--end,
   .rail-wrap[data-can-start] .rail-fade--start {
     opacity: 1;
-  }
-
-  .rail:focus-visible {
-    border-radius: var(--r-card);
-  }
-
-  .rail__track {
-    display: flex;
-    gap: 18px;
-    width: max-content;
-    padding: 6px var(--pad-x) 14px;
-    margin: 0;
-  }
-
-  .rail-card {
-    flex: none;
-    width: min(360px, 82vw);
   }
 
   .rail-card__body {
@@ -256,8 +254,7 @@ import { SERVICES, SERVICES_HEADER, serviceLink } from '../data/content';
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rail-btn,
-    .rail-pause {
+    .rail-btn {
       transition: none;
     }
   }
