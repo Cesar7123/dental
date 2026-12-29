@@ -1,0 +1,63 @@
+---
+import { DECISION, DECLARATION_LINES } from '../data/content';
+---
+
+<section class="panel declaration section" aria-labelledby="decision-title">
+  <div class="wrap declaration__inner">
+    <p class="eyebrow" data-reveal>
+      {DECISION.eyebrow}
+    </p>
+
+    <h2 id="decision-title" class="declaration__text">
+      {DECLARATION_LINES.map((line, index) => (
+        <span
+          class={`declaration__line declaration__line--${index + 1}`}
+          data-reveal
+          style={`--d:${index * 180}ms`}
+        >
+          {line}
+        </span>
+      ))}
+    </h2>
+  </div>
+</section>
+
+<style>
+  .declaration {
+    background: linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 100%);
+    color: var(--ink);
+  }
+
+  .declaration__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(28px, 4vw, 44px);
+  }
+
+  .declaration__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.08em;
+    max-width: 24ch;
+    font-size: clamp(2.1rem, 5vw, 4.75rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .declaration__line {
+    display: block;
+  }
+
+  .declaration__line--2 {
+    color: var(--blue-deep);
+  }
+
+  .declaration__line--3 {
+    color: var(--ink-2);
+  }
+</style>

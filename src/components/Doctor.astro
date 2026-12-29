@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import doctorPortrait from '../assets/doctor.webp';
+import { DOCTOR } from '../data/content';
+import { whatsappLink } from '../data/site';
+---
+
+<section class="panel panel--white doctor section" id="doctor" aria-labelledby="doctor-title">
+  <div class="wrap doctor__grid">
+    <figure class="doctor__media" data-reveal>
+      <Image
+        src={doctorPortrait}
+        alt="Retrato del Dr. Humberto Jesús Ballado Nava"
+        class="doctor__img"
+        widths={[500, 1000]}
+        sizes="(min-width: 960px) 44vw, 100vw"
+        loading="lazy"
+      />
+      <figcaption class="visually-hidden">
+        Dr. Humberto Jesús Ballado Nava, dentista en La Paz
+      </figcaption>
+    </figure>
+
+    <div class="doctor__copy" data-reveal style="--d:140ms">
+      <p class="eyebrow">{DOCTOR.eyebrow}</p>
+      <h2 id="doctor-title" class="display doctor__name">
+        {DOCTOR.name}
+      </h2>
+      <p class="doctor__role">{DOCTOR.role}</p>
+      <p class="doctor__text">{DOCTOR.text}</p>
+
+      {/*
+        CREDENCIALES PENDIENTES. No publicar hasta que el cliente las confirme por escrito:
+        - Universidad y título: [TODO_CONFIRMAR_TITULO]
+        - Cédula profesional: SITE_CONFIG.professionalLicense (TODO_CONFIRMAR_CEDULA)
+        - Especialidades y cursos: [TODO_CONFIRMAR_ESPECIALIDADES]
+        - Años de experiencia: [TODO_CONFIRMAR_AÑOS] (no inventar cifras)
+        - Membresías: [TODO_CONFIRMAR_MEMBRESIAS]
+        Si se confirman, añadirlos aquí como lista corta con la misma tipografía de .doctor__text.
+      */}
+
+      <a class="btn btn--primary doctor__cta" href={whatsappLink(DOCTOR.ctaMessage)}>
+        {DOCTOR.cta}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .doctor__grid {
+    display: grid;
+    gap: clamp(36px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .doctor__media {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--r-card);
+    aspect-ratio: 4 / 5;
+    background: var(--sky-b);
+  }
+
+  .doctor__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease-expo);
+  }
+
+  .doctor__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 52ch;
+  }
+
+  .doctor__name {
+    font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+
+  .doctor__role {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--blue-deep);
+  }
+
+  .doctor__text {
+    font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+
+  .doctor__cta {
+    margin-top: 12px;
+    align-self: flex-start;
+  }
+
+  @media (min-width: 960px) {
+    .doctor__grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    }
+
+    .doctor__copy {
+      position: sticky;
+      top: calc(var(--topbar-h) + 40px);
+      padding-block: 24px;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .doctor__media:hover .doctor__img {
+      transform: scale(1.025);
+    }
+  }
+</style>

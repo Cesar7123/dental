@@ -1,0 +1,64 @@
+---
+import { PRIMARY_CTA_HREF } from '../data/site';
+---
+
+<div class="mobile-cta" data-mobile-cta>
+  <a class="btn btn--primary btn--block" href={PRIMARY_CTA_HREF}>
+    Agendar valoración
+  </a>
+</div>
+
+<style>
+  /* Solo existe con JS: sin JS la página no depende de esta barra. */
+  .mobile-cta {
+    display: none;
+  }
+
+  :global(.js) .mobile-cta {
+    display: block;
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(11, 16, 22, 0) 0%, rgba(11, 16, 22, 0.92) 40%);
+    transform: translateY(110%);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 0.5s var(--ease-expo),
+      opacity 0.4s var(--ease-quint),
+      visibility 0.5s;
+    pointer-events: none;
+  }
+
+  :global(.js) .mobile-cta.is-visible {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .mobile-cta .btn {
+    min-height: 52px;
+    box-shadow: 0 16px 40px -16px rgba(45, 87, 242, 0.7);
+  }
+
+  /* Mientras la barra es visible, el documento reserva espacio para que no tape contenido. */
+  @media (max-width: 767px) {
+    :global(body.has-mobile-cta) {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  @media (min-width: 768px) {
+    :global(.js) .mobile-cta {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .mobile-cta {
+      transition: none;
+    }
+  }
+</style>

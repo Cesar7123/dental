@@ -1,0 +1,18 @@
+{
+  "name": "ProperImplan Dental",
+  "short_name": "ProperImplan",
+  "description": "Implantes y rehabilitación bucal en La Paz, B.C.S.",
+  "lang": "es-MX",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#E6EEF8",
+  "theme_color": "#0B1016",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

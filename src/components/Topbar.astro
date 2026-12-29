@@ -1,0 +1,250 @@
+---
+import Brand from './Brand.astro';
+import { PRIMARY_CTA_HREF } from '../data/site';
+import { PRIMARY_NAV } from '../data/content';
+---
+
+<header class="topbar" data-topbar>
+  <div class="topbar__inner">
+    <a class="topbar__brand" href="#inicio" aria-label="ProperImplan Dental, ir al inicio">
+      <Brand />
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Principal" data-nav>
+      <ul>
+        {PRIMARY_NAV.map((item) => (
+          <li>
+            <a class="site-nav__link" href={item.href} data-nav-link>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="topbar__actions">
+      <a class="btn btn--primary btn--sm topbar__cta" href={PRIMARY_CTA_HREF}>
+        Agendar valoración
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        data-menu-toggle
+      >
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+        <span class="menu-toggle__label" data-menu-label>
+          Menú
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .topbar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--topbar-h);
+    color: var(--white);
+    transition:
+      background-color 0.45s var(--ease-quint),
+      box-shadow 0.45s var(--ease-quint);
+  }
+
+  .topbar.is-scrolled {
+    background: rgba(11, 16, 22, 0.86);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: inset 0 -1px 0 var(--hair-blue);
+  }
+
+  .topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 100%;
+    width: min(100%, 1320px);
+    margin-inline: auto;
+    padding-inline: var(--pad-x);
+  }
+
+  .topbar__brand {
+    text-decoration: none;
+    border-radius: 10px;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: 2px;
+  }
+
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--r-pill);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    color: rgba(244, 247, 252, 0.9);
+    transition:
+      background-color 0.25s var(--ease-quint),
+      color 0.25s var(--ease-quint);
+  }
+
+  .site-nav__link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+  }
+
+  .topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .topbar__cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--white);
+    cursor: pointer;
+  }
+
+  .menu-toggle__icon {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 12px;
+  }
+
+  .menu-toggle__icon::before,
+  .menu-toggle__icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.35s var(--ease-expo);
+  }
+
+  .menu-toggle__icon::before {
+    top: 0;
+  }
+
+  .menu-toggle__icon::after {
+    bottom: 0;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle__icon::before {
+    transform: translateY(5.25px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle__icon::after {
+    transform: translateY(-5.25px) rotate(-45deg);
+  }
+
+  .menu-toggle__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  /* Escritorio: navegación en línea. */
+  @media (min-width: 480px) {
+    .topbar__cta {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .site-nav {
+      display: block;
+    }
+  }
+
+  /* Menú móvil: requiere JS. Sin JS el menú no tiene toggle y la página sigue completa. */
+
+  @media (max-width: 959px) {
+    :global(.js) .menu-toggle {
+      display: inline-flex;
+    }
+
+    :global(.js) .site-nav {
+      display: none;
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      right: 0;
+      padding: 12px var(--pad-x) 28px;
+      background: var(--night);
+      border-top: 1px solid var(--hair-blue);
+      box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+      max-height: calc(100dvh - var(--topbar-h));
+      overflow-y: auto;
+    }
+
+    :global(.js) .site-nav.is-open {
+      display: block;
+      animation: nav-in 0.4s var(--ease-expo) both;
+    }
+
+    :global(.js) .site-nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    :global(.js) .site-nav__link {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 8px;
+      border-radius: 10px;
+      font-size: 1.0625rem;
+      border-bottom: 1px solid var(--hair-blue);
+    }
+
+    :global(.js) .site-nav__link:last-child {
+      border-bottom: 0;
+    }
+
+    :global(.js) .site-nav__link:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+  }
+
+  @keyframes nav-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .site-nav.is-open {
+      animation: none;
+    }
+  }
+</style>

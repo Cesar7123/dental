@@ -1,5 +1,6 @@
 # build output
 dist/
+
 # generated types
 .astro/
 
@@ -12,10 +13,13 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# tests
+playwright-report/
+test-results/
+blob-report/
 
-# environment variables
-.env
-.env.production
+# environment variables (ningún .env se versiona; no hay .env.example en esta fase)
+.env*
 
 # macOS-specific files
 .DS_Store

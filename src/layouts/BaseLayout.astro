@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import { SITE_CONFIG } from '../data/site';
+import { SEO } from '../data/content';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const siteUrl = Astro.site ?? new URL(SITE_CONFIG.canonicalUrl);
+const canonical = new URL(Astro.url.pathname, SITE_CONFIG.canonicalUrl).href;
+const ogImage = new URL('/og-image.jpg', siteUrl).href;
+const ogImageAlt = `${SITE_CONFIG.brand}: implantes y rehabilitación bucal en La Paz, B.C.S.`;
+
+// NAP exacto: nombre, dirección y teléfono idénticos a la página visible y al footer.
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  name: SITE_CONFIG.brand,
+  description: SEO.schemaDescription,
+  ...(SITE_CONFIG.domainConfirmed ? { url: SITE_CONFIG.canonicalUrl } : {}),
+  image: ogImage,
+  telephone: '+52 55 3420 1026',
+  email: SITE_CONFIG.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Villas del Encanto 234',
+    addressLocality: 'La Paz',
+    addressRegion: 'B.C.S.',
+    postalCode: '23085',
+    addressCountry: 'MX',
+  },
+  areaServed: {
+    '@type': 'City',
+    name: 'La Paz, Baja California Sur',
+  },
+  hasMap: SITE_CONFIG.mapsUrl,
+  sameAs: [SITE_CONFIG.facebookUrl],
+  // Horario y coordenadas (geo) se añaden solo cuando el cliente los confirme.
+};
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {SITE_CONFIG.domainConfirmed && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#0B1016" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content={SITE_CONFIG.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {SITE_CONFIG.domainConfirmed && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('motion');
+        }
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/interactions';
+    </script>
+  </body>
+</html>

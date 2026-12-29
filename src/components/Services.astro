@@ -1,0 +1,230 @@
+---
+import { SERVICES, SERVICES_HEADER, serviceLink } from '../data/content';
+---
+
+<section class="panel on-blue section services" id="servicios" aria-labelledby="services-title">
+  <div class="wrap services__header">
+    <div class="services__intro" data-reveal>
+      <p class="eyebrow eyebrow--light">{SERVICES_HEADER.eyebrow}</p>
+      <h2 id="services-title" class="display services__title">
+        {SERVICES_HEADER.title}
+      </h2>
+    </div>
+    <p class="lead services__lead" data-reveal style="--d:120ms">
+      {SERVICES_HEADER.lead}
+    </p>
+  </div>
+
+  <div class="services__controls wrap" data-reveal>
+    <div class="rail-controls" role="group" aria-label="Controles del carrusel de tratamientos">
+      <button class="rail-btn" type="button" data-rail-prev aria-label="Ver tratamiento anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M15 6l-6 6 6 6" />
+        </svg>
+      </button>
+      <button class="rail-btn" type="button" data-rail-next aria-label="Ver tratamiento siguiente">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </button>
+      <button class="rail-pause" type="button" data-rail-pause aria-pressed="false">
+        <span data-rail-pause-label>Pausar</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="rail" role="region" aria-labelledby="services-title" tabindex="0" data-rail>
+    <ul class="rail__track" data-rail-track>
+      {SERVICES.map((service) => (
+        <li class="rail-card" data-reveal>
+          <article class="rail-card__body">
+            <h3 class="rail-card__title">{service.title}</h3>
+            <ul class="rail-card__points">
+              {service.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <a class="btn btn--light btn--sm rail-card__cta" href={serviceLink(service)}>
+              Preguntar por este tratamiento
+              <span class="visually-hidden"> sobre {service.title.toLowerCase()}</span>
+            </a>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services__header {
+    display: grid;
+    gap: 24px;
+    padding-bottom: clamp(32px, 4vw, 48px);
+  }
+
+  .services__title {
+    margin-top: 18px;
+    max-width: 20ch;
+    font-size: clamp(2rem, 3.9vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+  }
+
+  .services__lead {
+    color: var(--on-blue-text);
+    max-width: 46ch;
+  }
+
+  .eyebrow--light {
+    color: var(--on-blue-text);
+  }
+
+  .services__controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+  }
+
+  .rail-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rail-btn,
+  .rail-pause {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--white);
+    cursor: pointer;
+    transition: background-color 0.25s var(--ease-quint);
+  }
+
+  .rail-btn {
+    width: 44px;
+    padding: 0;
+  }
+
+  .rail-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .rail-pause {
+    padding: 0 18px;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .rail-btn:hover,
+  .rail-pause:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .rail-pause[aria-pressed='true'] {
+    background: var(--white);
+    color: var(--blue-deep);
+  }
+
+  .rail {
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+    padding-bottom: clamp(56px, 7vw, 88px);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rail:focus-visible {
+    border-radius: var(--r-card);
+  }
+
+  .rail__track {
+    display: flex;
+    gap: 18px;
+    width: max-content;
+    padding: 6px var(--pad-x) 14px;
+    margin: 0;
+  }
+
+  .rail-card {
+    flex: none;
+    width: min(360px, 82vw);
+  }
+
+  .rail-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    height: 100%;
+    min-height: 400px;
+    padding: clamp(26px, 2.6vw, 36px);
+    border-radius: var(--r-card);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .rail-card__title {
+    font-size: clamp(1.4rem, 2vw, 1.75rem);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  .rail-card__points {
+    display: grid;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .rail-card__points li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 0.96875rem;
+    line-height: 1.5;
+    color: var(--white);
+  }
+
+  .rail-card__points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 9px;
+    height: 1.5px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  .rail-card__cta {
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+
+  @media (min-width: 960px) {
+    .services__header {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: end;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rail-btn,
+    .rail-pause {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import clinicImage from '../assets/clinic.webp';
+import { FINAL_CTA } from '../data/content';
+import { PRIMARY_CTA_HREF, SITE_CONFIG, isConfirmed } from '../data/site';
+
+const showHours = isConfirmed(SITE_CONFIG.hours);
+---
+
+<section class="panel on-blue contact" id="contacto" aria-labelledby="contact-title" data-contact>
+  <div class="contact__copy">
+    <p class="eyebrow eyebrow--light" data-reveal>
+      {FINAL_CTA.eyebrow}
+    </p>
+    <h2 id="contact-title" class="display contact__title" data-reveal style="--d:80ms">
+      {FINAL_CTA.title}
+    </h2>
+    <p class="lead contact__lead" data-reveal style="--d:160ms">
+      {FINAL_CTA.lead}
+    </p>
+
+    <div class="contact__actions" data-reveal style="--d:240ms">
+      <a class="btn btn--light" href={PRIMARY_CTA_HREF}>
+        {FINAL_CTA.primary}
+      </a>
+      <a
+        class="btn btn--outline-light"
+        href={SITE_CONFIG.facebookUrl}
+        target="_blank"
+        rel="noopener"
+      >
+        {FINAL_CTA.facebook}
+        <span class="visually-hidden">(se abre en otra pestaña)</span>
+      </a>
+      <a class="btn btn--outline-light" href={SITE_CONFIG.mapsUrl} target="_blank" rel="noopener">
+        {FINAL_CTA.directions}
+        <span class="visually-hidden">(se abre en otra pestaña)</span>
+      </a>
+    </div>
+
+    <dl class="contact__list" data-reveal style="--d:320ms">
+      <div class="contact__item contact__item--wide">
+        <dt>Dirección</dt>
+        <dd>{SITE_CONFIG.address}</dd>
+      </div>
+      <div class="contact__item">
+        <dt>WhatsApp</dt>
+        <dd>
+          <a href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`}>{SITE_CONFIG.whatsappDisplay}</a>
+        </dd>
+      </div>
+      <div class="contact__item">
+        <dt>Teléfono</dt>
+        <dd>
+          <a href={SITE_CONFIG.phoneHref}>{SITE_CONFIG.phoneDisplay}</a>
+        </dd>
+      </div>
+      <div class="contact__item">
+        <dt>Correo</dt>
+        <dd>
+          <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
+        </dd>
+      </div>
+      <div class="contact__item">
+        <dt>Facebook</dt>
+        <dd>
+          <a href={SITE_CONFIG.facebookUrl} target="_blank" rel="noopener">
+            Página oficial
+            <span class="visually-hidden">(se abre en otra pestaña)</span>
+          </a>
+        </dd>
+      </div>
+      {showHours && (
+        <div class="contact__item contact__item--wide">
+          <dt>Horario</dt>
+          <dd>{SITE_CONFIG.hours}</dd>
+        </div>
+      )}
+    </dl>
+  </div>
+
+  <figure class="contact__media" data-contact-media>
+    <Image
+      src={clinicImage}
+      alt="Interior luminoso y sobrio de ProperImplan Dental en La Paz (imagen provisional)"
+      class="contact__img"
+      widths={[800, 1600]}
+      sizes="(min-width: 960px) 42vw, 100vw"
+      loading="lazy"
+    />
+  </figure>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100%;
+  }
+
+  .contact__copy {
+    padding: clamp(76px, 10vw, 128px) var(--pad-x);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 1320px;
+    width: 100%;
+  }
+
+  .eyebrow--light {
+    color: var(--on-blue-text);
+  }
+
+  .contact__title {
+    max-width: 18ch;
+    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+
+  .contact__lead {
+    color: var(--on-blue-text);
+    max-width: 50ch;
+  }
+
+  .contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .contact__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: clamp(28px, 4vw, 44px);
+    border-top: 1px solid var(--hair-blue);
+  }
+
+  .contact__item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--hair-blue);
+  }
+
+  .contact__item dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--on-blue-text);
+  }
+
+  .contact__item dd {
+    margin: 6px 0 0;
+    font-size: 1.0625rem;
+    color: var(--white);
+    overflow-wrap: anywhere;
+  }
+
+  .contact__item a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .contact__item a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .contact__media {
+    position: relative;
+    margin: 0;
+    min-height: 320px;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .contact__img {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    top: -6%;
+    height: 112%;
+    object-fit: cover;
+    will-change: transform;
+  }
+
+  @media (min-width: 960px) {
+    .contact {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    }
+
+    .contact__copy {
+      padding-right: clamp(40px, 5vw, 80px);
+      justify-self: end;
+    }
+
+    .contact__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 32px;
+    }
+
+    .contact__item--wide {
+      grid-column: 1 / -1;
+    }
+
+    .contact__media {
+      min-height: 100%;
+    }
+  }
+</style>

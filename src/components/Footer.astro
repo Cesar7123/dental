@@ -1,0 +1,199 @@
+---
+import Brand from './Brand.astro';
+import { FOOTER, SERVICES } from '../data/content';
+import { PRIMARY_CTA_HREF, SITE_CONFIG } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer" data-footer>
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <a class="footer__logo" href="#inicio" aria-label="ProperImplan Dental, ir al inicio">
+        <Brand />
+      </a>
+      <p class="footer__desc">{FOOTER.description}</p>
+      <a class="btn btn--primary btn--sm footer__cta" href={PRIMARY_CTA_HREF}>
+        Agendar valoración
+      </a>
+    </div>
+
+    <nav class="footer__col" aria-labelledby="footer-services">
+      <h2 class="footer__title" id="footer-services">
+        Servicios
+      </h2>
+      <ul>
+        {SERVICES.map((service) => (
+          <li>
+            <a href="#servicios">{service.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <section class="footer__col" aria-labelledby="footer-contact">
+      <h2 class="footer__title" id="footer-contact">
+        Contacto
+      </h2>
+      <address class="footer__address">{SITE_CONFIG.address}</address>
+      <ul class="footer__links">
+        <li>
+          <a href={`https://wa.me/${SITE_CONFIG.whatsappNumber}`}>
+            WhatsApp {SITE_CONFIG.whatsappDisplay}
+          </a>
+        </li>
+        <li>
+          <a href={SITE_CONFIG.phoneHref}>Tel. {SITE_CONFIG.phoneDisplay}</a>
+        </li>
+        <li>
+          <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
+        </li>
+        <li>
+          <a href={SITE_CONFIG.facebookUrl} target="_blank" rel="noopener">
+            Facebook
+            <span class="visually-hidden">(se abre en otra pestaña)</span>
+          </a>
+        </li>
+        <li>
+          <a href={SITE_CONFIG.mapsUrl} target="_blank" rel="noopener">
+            Cómo llegar
+            <span class="visually-hidden">(se abre en otra pestaña)</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="footer__bottom">
+    <p class="footer__disclaimer">{FOOTER.disclaimer}</p>
+    <div class="footer__legal">
+      <a href={FOOTER.privacyHref}>{FOOTER.privacyLabel}</a>
+      <span>
+        © {year} {SITE_CONFIG.brand}
+      </span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    background: var(--night);
+    color: var(--ink-mute);
+    margin-top: var(--gutter);
+    font-size: 0.9375rem;
+  }
+
+  .footer__inner {
+    display: grid;
+    gap: 48px;
+    width: min(100%, 1320px);
+    margin-inline: auto;
+    padding: clamp(64px, 8vw, 96px) var(--pad-x) 56px;
+  }
+
+  .footer__logo {
+    display: inline-flex;
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 10px;
+  }
+
+  .footer__desc {
+    margin-top: 22px;
+    max-width: 34ch;
+    line-height: 1.65;
+    color: var(--ink-mute);
+  }
+
+  .footer__cta {
+    margin-top: 24px;
+  }
+
+  .footer__title {
+    margin-bottom: 18px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .footer__col ul {
+    display: grid;
+    gap: 2px;
+  }
+
+  .footer__col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    color: var(--ink-mute);
+    text-decoration: none;
+    transition: color 0.25s var(--ease-quint);
+  }
+
+  .footer__col a:hover {
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .footer__address {
+    display: block;
+    margin-bottom: 14px;
+    font-style: normal;
+    line-height: 1.6;
+    color: var(--ink-mute);
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(100%, 1320px);
+    margin-inline: auto;
+    padding: 24px var(--pad-x) 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.875rem;
+  }
+
+  .footer__disclaimer {
+    max-width: 70ch;
+    color: var(--ink-mute);
+  }
+
+  .footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: center;
+  }
+
+  .footer__legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-mute);
+  }
+
+  .footer__legal a:hover {
+    color: var(--white);
+  }
+
+  .footer__legal span {
+    color: var(--ink-mute);
+  }
+
+  @media (min-width: 720px) {
+    .footer__inner {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr);
+    }
+
+    .footer__bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+</style>

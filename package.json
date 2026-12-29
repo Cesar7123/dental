@@ -1,7 +1,9 @@
 {
-  "name": "properimpan",
+  "name": "properimplan-dental",
+  "version": "0.1.0",
+  "private": true,
   "type": "module",
-  "version": "0.0.1",
+  "packageManager": "pnpm@11.29.1",
   "engines": {
     "node": ">=22.23.4"
   },
@@ -9,9 +11,26 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:e2e": "playwright test",
+    "assets:placeholders": "node scripts/generate-placeholders.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "@fontsource/poppins": "^6.0.0",
     "astro": "^7.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
   }
 }
